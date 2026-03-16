@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuyển dụng | Winstar Media - Gia nhập đội ngũ sáng tạo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #dc2626;
+            --dark-red: #991b1b;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #ffffff;
+            color: #111827;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Ambient Background Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.15;
+            pointer-events: none;
+            animation: orbFloat 20s infinite alternate ease-in-out;
+        }
+        .orb-1 { width: 600px; height: 600px; background: var(--primary-red); top: -10%; right: -5%; }
+        .orb-2 { width: 500px; height: 500px; background: #f87171; bottom: 5%; left: -5%; animation-delay: 2s; }
+
+        @keyframes orbFloat {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(60px, 80px) scale(1.1); }
+        }
+
+        /* Custom Cursor */
+        #cursor {
+            width: 20px; height: 20px;
+            background: var(--primary-red);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: multiply;
+        }
+
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .benefit-card {
+            transition: all 0.4s ease;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            background: #ffffff;
+            box-shadow: 0 25px 50px -12px rgba(220, 38, 38, 0.1);
+            border-color: var(--primary-red);
+        }
+
+        .job-card {
+            transition: all 0.3s ease;
+        }
+        .job-card:hover {
+            border-color: var(--primary-red);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary-red);
+            color: white;
+            box-shadow: 0 10px 20px -5px rgba(220, 38, 38, 0.3);
+        }
+
+        .logo-container img {
+            height: 45px;
+            width: auto;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+
+    <!-- Background Decoration -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 nav-glass py-4 px-6 md:px-12 flex justify-between items-center" id="navbar">
+        <div class="flex items-center gap-3 logo-container">
+            <img src="453774628_480173864762112_7829413502347324862_n (1).jpg" alt="Winstar Media Logo">
+            <div class="hidden sm:block text-xl font-black tracking-tighter leading-none">
+                <span class="text-zinc-900">WINSTAR</span><br>
+                <span class="text-red-600">MEDIA</span>
+            </div>
+        </div>
+        
+        <div class="hidden lg:flex space-x-8 font-bold text-[13px] uppercase tracking-widest text-zinc-600">
+            <a href="index.html" class="hover:text-red-600 transition-colors">Trang chủ</a>
+            <a href="index.html#about" class="hover:text-red-600 transition-colors">Về chúng tôi</a>
+            <a href="index.html#services" class="hover:text-red-600 transition-colors">Dịch vụ</a>
+            <a href="#" class="text-red-600 border-b-2 border-red-600">Tuyển dụng</a>
+            <a href="index.html#news" class="hover:text-red-600 transition-colors">Tin tức</a>
+            <a href="index.html#contact" class="hover:text-red-600 transition-colors">Liên hệ</a>
+        </div>
+
+        <a href="#jobs-list" class="bg-red-600 text-white px-7 py-3 rounded-full font-bold shadow-xl shadow-red-100 hover:bg-red-700 transition-all text-xs uppercase">
+            Ứng tuyển ngay
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-40 pb-20 px-6">
+        <div class="container mx-auto text-center">
+            <div class="reveal">
+                <span class="inline-block py-2 px-6 rounded-full bg-red-50 text-red-600 text-[10px] font-black uppercase tracking-[0.3em] mb-8">Career Opportunities</span>
+                <h1 class="text-6xl md:text-8xl font-extrabold text-zinc-900 mb-8 tracking-tighter">Gia Nhập Đội Ngũ <br> <span class="text-red-600">Winstar Media</span></h1>
+                <p class="text-zinc-500 text-xl md:text-2xl max-w-3xl mx-auto font-medium leading-relaxed">
+                    Nơi những tư duy khác biệt hội tụ để cùng nhau kiến tạo những giá trị nghệ thuật và truyền thông bền vững.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Join Us Section -->
+    <section class="py-24 px-6 bg-zinc-50 rounded-[4rem] mx-4">
+        <div class="container mx-auto">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-4xl md:text-6xl font-extrabold text-zinc-900 tracking-tighter">Tại Sao Bạn Nên Chọn Chúng Tôi?</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Thu nhập -->
+                <div class="benefit-card p-10 rounded-[3rem] reveal">
+                    <div class="w-16 h-16 bg-red-50 text-red-600 flex items-center justify-center rounded-2xl mb-8 text-2xl">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-zinc-900">Thu nhập hấp dẫn</h3>
+                    <p class="text-zinc-500 leading-relaxed">Chính sách lương, thưởng rõ ràng, cạnh tranh. Tuyên dương nhân viên xuất sắc hàng tháng/quý/năm để ghi nhận mọi nỗ lực của bạn.</p>
+                </div>
+                <!-- Phúc lợi -->
+                <div class="benefit-card p-10 rounded-[3rem] reveal" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 bg-red-600 text-white flex items-center justify-center rounded-2xl mb-8 text-2xl shadow-lg shadow-red-100">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-zinc-900">Phúc lợi ngập tràn</h3>
+                    <p class="text-zinc-500 leading-relaxed">Teambuilding, Year End Party, nghỉ dưỡng sang trọng. Chăm sóc đời sống tinh thần với Happy Friday, quà tặng lễ tết và sinh nhật.</p>
+                </div>
+                <!-- Thăng tiến -->
+                <div class="benefit-card p-10 rounded-[3rem] reveal" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-zinc-900 text-white flex items-center justify-center rounded-2xl mb-8 text-2xl">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-zinc-900">Cơ hội thăng tiến</h3>
+                    <p class="text-zinc-500 leading-relaxed">Lộ trình phát triển sự nghiệp minh bạch dựa trên năng lực thực tế, không phụ thuộc vào độ tuổi hay thâm niên làm việc.</p>
+                </div>
+                <!-- Đào tạo -->
+                <div class="benefit-card p-10 rounded-[3rem] reveal" style="transition-delay: 0.3s;">
+                    <div class="w-16 h-16 bg-red-50 text-red-600 flex items-center justify-center rounded-2xl mb-8 text-2xl">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-zinc-900">Đào tạo phát triển</h3>
+                    <p class="text-zinc-500 leading-relaxed">Các buổi workshop nội bộ hàng tháng giúp nâng cao chuyên môn và kỹ năng mềm, đảm bảo bạn luôn dẫn đầu xu hướng.</p>
+                </div>
+                <!-- Môi trường -->
+                <div class="benefit-card p-10 rounded-[3rem] reveal" style="transition-delay: 0.4s;">
+                    <div class="w-16 h-16 bg-zinc-900 text-white flex items-center justify-center rounded-2xl mb-8 text-2xl">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-zinc-900">Môi trường năng động</h3>
+                    <p class="text-zinc-500 leading-relaxed">Văn hóa làm việc trẻ trung, tôn trọng tư duy khác biệt và khuyến khích mọi ý tưởng bứt phá từ nhân viên.</p>
+                </div>
+                <!-- Sở trường -->
+                <div class="benefit-card p-10 rounded-[3rem] reveal" style="transition-delay: 0.5s;">
+                    <div class="w-16 h-16 bg-red-600 text-white flex items-center justify-center rounded-2xl mb-8 text-2xl shadow-lg shadow-red-100">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-zinc-900">Khẳng định bản thân</h3>
+                    <p class="text-zinc-500 leading-relaxed">Bạn sẽ được trao cơ hội làm việc đúng sở trường và định hướng phát triển trong tương lai để khẳng định sự nghiệp.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jobs Listing Section -->
+    <section id="jobs-list" class="py-32 px-6">
+        <div class="container mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-6xl font-extrabold text-zinc-900 tracking-tighter">Vị Trí Đang Tuyển Dụng</h2>
+            </div>
+
+            <!-- Filters -->
+            <div class="flex flex-wrap justify-center gap-4 mb-16 reveal">
+                <button class="filter-btn active px-8 py-3 rounded-full font-bold text-sm transition-all border border-zinc-200" data-filter="all">Tất cả</button>
+                <button class="filter-btn px-8 py-3 rounded-full font-bold text-sm transition-all border border-zinc-200 text-zinc-500 hover:border-red-600" data-filter="marketing">Marketing</button>
+                <button class="filter-btn px-8 py-3 rounded-full font-bold text-sm transition-all border border-zinc-200 text-zinc-500 hover:border-red-600" data-filter="design">Design & Animation</button>
+                <button class="filter-btn px-8 py-3 rounded-full font-bold text-sm transition-all border border-zinc-200 text-zinc-500 hover:border-red-600" data-filter="hr">Nhân sự & Admin</button>
+                <button class="filter-btn px-8 py-3 rounded-full font-bold text-sm transition-all border border-zinc-200 text-zinc-500 hover:border-red-600" data-filter="finance">Kế toán</button>
+            </div>
+
+            <!-- Jobs Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="jobs-grid">
+                <!-- Job 1 -->
+                <div class="job-card p-8 rounded-3xl border border-zinc-100 bg-white reveal" data-category="marketing">
+                    <span class="text-[10px] font-black uppercase text-red-600 bg-red-50 px-3 py-1 rounded-full">Phòng Marketing</span>
+                    <h4 class="text-xl font-bold mt-4 mb-2 text-zinc-900">SEO YOUTUBE (5 vị trí)</h4>
+                    <div class="space-y-2 mb-6">
+                        <p class="text-zinc-400 text-sm"><i class="fas fa-map-marker-alt mr-2"></i> TP Vinh, Nghệ An</p>
+                        <p class="text-zinc-400 text-sm"><i class="far fa-calendar-alt mr-2"></i> Hạn: 31/12/2026</p>
+                    </div>
+                    <button class="w-full py-4 bg-zinc-900 text-white font-bold rounded-2xl hover:bg-red-600 transition-all">Ứng tuyển ngay</button>
+                </div>
+                <!-- Job 2 -->
+                <div class="job-card p-8 rounded-3xl border border-zinc-100 bg-white reveal" data-category="design">
+                    <span class="text-[10px] font-black uppercase text-red-600 bg-red-50 px-3 py-1 rounded-full">Phòng Marketing</span>
+                    <h4 class="text-xl font-bold mt-4 mb-2 text-zinc-900">Animation 2D (Motion Graphic)</h4>
+                    <div class="space-y-2 mb-6">
+                        <p class="text-zinc-400 text-sm"><i class="fas fa-map-marker-alt mr-2"></i> TP Vinh & TP Hà Nội</p>
+                        <p class="text-zinc-400 text-sm"><i class="far fa-calendar-alt mr-2"></i> Hạn: 30/11/2026</p>
+                    </div>
+                    <button class="w-full py-4 bg-zinc-900 text-white font-bold rounded-2xl hover:bg-red-600 transition-all">Ứng tuyển ngay</button>
+                </div>
+                <!-- Job 3 -->
+                <div class="job-card p-8 rounded-3xl border border-zinc-100 bg-white reveal" data-category="finance">
+                    <span class="text-[10px] font-black uppercase text-red-600 bg-red-50 px-3 py-1 rounded-full">Phòng Kế toán</span>
+                    <h4 class="text-xl font-bold mt-4 mb-2 text-zinc-900">Kế toán tổng hợp</h4>
+                    <div class="space-y-2 mb-6">
+                        <p class="text-zinc-400 text-sm"><i class="fas fa-map-marker-alt mr-2"></i> TP Vinh, Nghệ An</p>
+                        <p class="text-zinc-400 text-sm"><i class="far fa-calendar-alt mr-2"></i> Hạn: 31/01/2026</p>
+                    </div>
+                    <button class="w-full py-4 bg-zinc-900 text-white font-bold rounded-2xl hover:bg-red-600 transition-all">Ứng tuyển ngay</button>
+                </div>
+                <!-- Job 4 -->
+                <div class="job-card p-8 rounded-3xl border border-zinc-100 bg-white reveal" data-category="hr">
+                    <span class="text-[10px] font-black uppercase text-red-600 bg-red-50 px-3 py-1 rounded-full">Phòng Nhân sự</span>
+                    <h4 class="text-xl font-bold mt-4 mb-2 text-zinc-900">Hành chính Nhân sự tổng hợp</h4>
+                    <div class="space-y-2 mb-6">
+                        <p class="text-zinc-400 text-sm"><i class="fas fa-map-marker-alt mr-2"></i> TP Vinh, Nghệ An</p>
+                        <p class="text-zinc-400 text-sm"><i class="far fa-calendar-alt mr-2"></i> Hạn: 10/12/2026</p>
+                    </div>
+                    <button class="w-full py-4 bg-zinc-900 text-white font-bold rounded-2xl hover:bg-red-600 transition-all">Ứng tuyển ngay</button>
+                </div>
+                <!-- Job 5 -->
+                <div class="job-card p-8 rounded-3xl border border-zinc-100 bg-white reveal" data-category="design">
+                    <span class="text-[10px] font-black uppercase text-red-600 bg-red-50 px-3 py-1 rounded-full">Phòng Marketing</span>
+                    <h4 class="text-xl font-bold mt-4 mb-2 text-zinc-900">Designer 2D</h4>
+                    <div class="space-y-2 mb-6">
+                        <p class="text-zinc-400 text-sm"><i class="fas fa-map-marker-alt mr-2"></i> TP Vinh, Nghệ An</p>
+                        <p class="text-zinc-400 text-sm"><i class="far fa-calendar-alt mr-2"></i> Hạn: 31/12/2026</p>
+                    </div>
+                    <button class="w-full py-4 bg-zinc-900 text-white font-bold rounded-2xl hover:bg-red-600 transition-all">Ứng tuyển ngay</button>
+                </div>
+                <!-- Job 6 -->
+                <div class="job-card p-8 rounded-3xl border border-zinc-100 bg-white reveal" data-category="marketing">
+                    <span class="text-[10px] font-black uppercase text-red-600 bg-red-50 px-3 py-1 rounded-full">Phòng Đối ngoại</span>
+                    <h4 class="text-xl font-bold mt-4 mb-2 text-zinc-900">Chuyên viên Đối Ngoại</h4>
+                    <div class="space-y-2 mb-6">
+                        <p class="text-zinc-400 text-sm"><i class="fas fa-map-marker-alt mr-2"></i> Văn phòng Vinh</p>
+                        <p class="text-zinc-400 text-sm"><i class="far fa-calendar-alt mr-2"></i> Hạn: 31/10/2026</p>
+                    </div>
+                    <button class="w-full py-4 bg-zinc-900 text-white font-bold rounded-2xl hover:bg-red-600 transition-all">Ứng tuyển ngay</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 px-6 md:px-12 border-t border-zinc-100 bg-white">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-12 mb-20">
+                <div class="flex items-center gap-3 logo-container">
+                    <img src="453774628_480173864762112_7829413502347324862_n (1).jpg" alt="Winstar Media Logo">
+                    <div class="text-2xl font-black tracking-tighter">
+                        <span class="text-zinc-900">WINSTAR</span><span class="text-red-600">MEDIA</span>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-12 text-zinc-400 font-bold text-xs uppercase tracking-[0.2em]">
+                    <a href="#" class="hover:text-red-600 transition-colors">Facebook</a>
+                    <a href="#" class="hover:text-red-600 transition-colors">Youtube</a>
+                    <a href="#" class="hover:text-red-600 transition-colors">Tiktok</a>
+                </div>
+            </div>
+            
+            <div class="pt-10 border-t border-zinc-50 flex flex-col md:flex-row justify-between items-center gap-6 text-zinc-400 font-bold text-[11px] uppercase tracking-widest text-center md:text-left">
+                <p>&copy; 2026 Winstar Media. Đã đăng ký bản quyền. Phát triển bởi Winstar Team.</p>
+                <p>Hotline Tuyển dụng: 0843.345.777</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Scroll Reveal
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    el.classList.add("active");
+                }
+            });
+        }
+        window.addEventListener("scroll", reveal);
+        window.addEventListener("load", reveal);
+
+        // Filter Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const jobCards = document.querySelectorAll('.job-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active state
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                jobCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.style.display = 'block';
+                        setTimeout(() => card.style.opacity = '1', 10);
+                    } else {
+                        card.style.opacity = '0';
+                        setTimeout(() => card.style.display = 'none', 300);
+                    }
+                });
+            });
+        });
+
+        // Initial setup
+        reveal();
+    </script>
+</body>
+</html>

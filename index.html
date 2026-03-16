@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winstar Media | Creative & Music Agency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #dc2626;
+            --dark-red: #991b1b;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #ffffff;
+            color: #111827;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Ambient Background Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.2;
+            pointer-events: none;
+            animation: orbFloat 20s infinite alternate ease-in-out;
+        }
+        .orb-1 { width: 600px; height: 600px; background: var(--primary-red); top: -10%; right: -5%; }
+        .orb-2 { width: 500px; height: 500px; background: #f87171; bottom: 5%; left: -5%; animation-delay: 2s; }
+
+        @keyframes orbFloat {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(60px, 80px) scale(1.15); }
+        }
+
+        /* Custom Cursor */
+        #cursor {
+            width: 20px; height: 20px;
+            background: var(--primary-red);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: multiply;
+        }
+
+        /* Nav Style */
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Image Parallax */
+        .hero-section {
+            height: 90vh;
+            margin: 15px;
+            border-radius: 40px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 130%;
+            object-fit: cover;
+            position: absolute;
+            top: -15%;
+            transition: transform 0.1s ease-out;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0) 100%);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: ''; display: block; width: 0; height: 2px;
+            background: var(--primary-red); transition: width .3s;
+            position: absolute; bottom: -4px; left: 0;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .nav-link:hover, .nav-link.active { color: var(--primary-red); }
+
+        /* Animation Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-card {
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-red);
+            box-shadow: 0 20px 40px -15px rgba(220, 38, 38, 0.1);
+        }
+
+        .logo-container img {
+            height: 45px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* Partner Card Style */
+        .partner-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+        }
+        .partner-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary-red);
+            transform: translateY(-5px);
+        }
+
+        /* Infinite Gallery Slider */
+        @keyframes galleryScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .gallery-track {
+            display: flex;
+            width: max-content;
+            animation: galleryScroll 40s linear infinite;
+        }
+        .gallery-track:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+
+    <!-- Background Decoration -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 nav-glass py-4 px-6 md:px-12 flex justify-between items-center" id="navbar">
+        <div class="flex items-center gap-3 logo-container">
+            <img src="453774628_480173864762112_7829413502347324862_n (1).jpg" alt="Winstar Media Logo">
+            <div class="hidden sm:block text-xl font-black tracking-tighter leading-none">
+                <span class="text-zinc-900">WINSTAR</span><br>
+                <span class="text-red-600">MEDIA</span>
+            </div>
+        </div>
+        
+        <div class="hidden lg:flex space-x-8 font-bold text-[13px] uppercase tracking-widest text-zinc-600">
+            <a href="#home" class="nav-link active">Trang chủ</a>
+            <a href="#about" class="nav-link">Về chúng tôi</a>
+            <a href="#services" class="nav-link">Dịch vụ</a>
+            <a href="#partners" class="nav-link">Đối tác</a>
+            <a href="#news" class="nav-link">Tin tức</a>
+            <!-- Bổ sung trang tuyển dụng vào menu -->
+            <a href="tuyen-dung.html" class="nav-link">Tuyển dụng</a>
+            <a href="#contact" class="nav-link">Liên hệ</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <a href="#contact" class="hidden sm:block bg-red-600 text-white px-7 py-3 rounded-full font-bold shadow-xl shadow-red-100 hover:bg-red-700 transition-all text-xs uppercase text-center">
+                Liên hệ ngay
+            </a>
+            <button class="lg:hidden text-zinc-900 text-2xl"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Trang chủ (Hero Slide) -->
+    <section id="home" class="pt-24">
+        <div class="hero-section shadow-2xl reveal active">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" 
+                 alt="Winstar Media Team" 
+                 class="hero-img" 
+                 id="parallax-img">
+            
+            <div class="absolute inset-0 hero-overlay"></div>
+            
+            <div class="absolute inset-0 flex items-center justify-start px-8 md:px-24">
+                <div class="max-w-4xl text-white">
+                    <div class="flex items-center gap-3 mb-8 reveal">
+                        <span class="w-12 h-[2px] bg-red-600"></span>
+                        <span class="text-[10px] font-black uppercase tracking-[0.4em] text-red-500">Professional Media Agency</span>
+                    </div>
+                    <h1 class="text-6xl md:text-9xl font-extrabold leading-[0.95] mb-10 tracking-tighter">
+                        WINSTAR <br> <span class="text-red-600">MEDIA</span>
+                    </h1>
+                    <p class="text-white/90 text-xl md:text-3xl max-w-2xl mb-12 font-medium leading-relaxed">
+                        Đồng hành cùng nghệ sĩ và thương hiệu kiến tạo những giá trị nghệ thuật khác biệt.
+                    </p>
+                    <div class="flex flex-wrap gap-6">
+                        <a href="#services" class="bg-white text-zinc-900 px-12 py-5 rounded-2xl font-bold hover:bg-red-600 hover:text-white transition-all shadow-2xl text-lg">Dịch vụ</a>
+                        <a href="#partners" class="border-2 border-white/30 text-white px-12 py-5 rounded-2xl font-bold hover:bg-white/10 transition-all text-lg text-center">Mạng lưới đối tác</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Về chúng tôi (About Us) -->
+    <section id="about" class="py-32 px-6 md:px-12 bg-white relative">
+        <div class="container mx-auto">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="reveal">
+                    <p class="text-red-600 font-black uppercase tracking-[0.3em] text-xs mb-6 border-l-4 border-red-600 pl-4">Câu chuyện Winstar</p>
+                    <h2 class="text-5xl md:text-7xl font-extrabold text-zinc-900 mb-8 leading-tight tracking-tighter">Gắn kết đam mê <br> Kiến tạo thành công.</h2>
+                    <p class="text-zinc-500 text-xl leading-relaxed mb-10">
+                        Winstar Media không chỉ là một đơn vị truyền thông, chúng tôi là mái nhà của những tâm hồn sáng tạo, nơi mọi ý tưởng đột phá đều được nâng tầm và lan tỏa mạnh mẽ.
+                    </p>
+                    <div class="grid grid-cols-2 gap-12">
+                        <div class="p-8 bg-zinc-50 rounded-3xl">
+                            <h4 class="text-5xl font-black text-zinc-900 counter" data-target="850">0</h4>
+                            <p class="text-zinc-400 font-bold text-xs uppercase mt-3 tracking-widest">Dự án hoàn thành</p>
+                        </div>
+                        <div class="p-8 bg-zinc-50 rounded-3xl">
+                            <h4 class="text-5xl font-black text-zinc-900 counter" data-target="320">0</h4>
+                            <p class="text-zinc-400 font-bold text-xs uppercase mt-3 tracking-widest">Nghệ sĩ & Brand</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative reveal" style="transition-delay: 0.3s;">
+                    <div class="rounded-[4rem] overflow-hidden shadow-2xl border-[15px] border-zinc-100 transform -rotate-1 hover:rotate-0 transition-transform duration-1000">
+                        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=2070&auto=format&fit=crop" alt="Winstar Work Session" class="w-full h-[650px] object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Đối tác chiến lược (Partners Section) -->
+    <section id="partners" class="py-32 px-6">
+        <div class="container mx-auto">
+            <div class="bg-zinc-950 rounded-[5rem] p-12 md:p-24 text-white relative overflow-hidden reveal">
+                <div class="absolute -top-24 -right-24 w-96 h-96 bg-red-600 opacity-20 blur-[150px]"></div>
+                
+                <div class="text-center mb-20 relative z-10">
+                    <span class="text-red-500 font-black uppercase tracking-[0.4em] text-xs mb-8 block">Our Network</span>
+                    <h2 class="text-5xl md:text-7xl font-extrabold mb-6 leading-tight tracking-tighter">Đối Tác Chiến Lược</h2>
+                    <p class="text-zinc-400 text-xl max-w-2xl mx-auto">Đồng hành cùng những thương hiệu và nghệ sĩ hàng đầu để kiến tạo các giá trị bền vững.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
+                    <!-- Partner Card 1 -->
+                    <div class="partner-card p-10 rounded-[3rem] text-center">
+                        <div class="w-24 h-24 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-8 border border-white/10">
+                            <i class="fab fa-spotify text-4xl text-green-500"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-4">Spotify Vietnam</h4>
+                        <div class="flex justify-center gap-4 text-zinc-500">
+                            <a href="#" class="hover:text-red-500 transition-colors"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="hover:text-red-600 transition-colors"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="hover:text-red-500 transition-colors"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <!-- Partner Card 2 -->
+                    <div class="partner-card p-10 rounded-[3rem] text-center">
+                        <div class="w-24 h-24 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-8 border border-white/10">
+                            <i class="fab fa-youtube text-4xl text-red-600"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-4">YouTube Music</h4>
+                        <div class="flex justify-center gap-4 text-zinc-500">
+                            <a href="#" class="hover:text-red-500 transition-colors"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="hover:text-red-600 transition-colors"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="hover:text-red-500 transition-colors"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                    <!-- Partner Card 3 -->
+                    <div class="partner-card p-10 rounded-[3rem] text-center">
+                        <div class="w-24 h-24 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-8 border border-white/10">
+                            <i class="fab fa-tiktok text-4xl text-white"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-4">TikTok Entertainment</h4>
+                        <div class="flex justify-center gap-4 text-zinc-500">
+                            <a href="#" class="hover:text-red-500 transition-colors"><i class="fab fa-tiktok"></i></a>
+                            <a href="#" class="hover:text-red-500 transition-colors"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="hover:text-red-600 transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Image Gallery Slider -->
+    <section class="py-20 bg-white overflow-hidden reveal">
+        <div class="container mx-auto px-6 mb-12">
+            <h3 class="text-3xl font-extrabold text-zinc-900 tracking-tighter">Khoảnh khắc <span class="text-red-600">Winstar Media</span></h3>
+        </div>
+        <div class="gallery-container">
+            <div class="gallery-track">
+                <!-- Company Images (Placeholders) -->
+                <div class="w-[400px] h-[300px] px-3">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800" class="w-full h-full object-cover rounded-[2rem] shadow-lg">
+                </div>
+                <div class="w-[400px] h-[300px] px-3">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800" class="w-full h-full object-cover rounded-[2rem] shadow-lg">
+                </div>
+                <div class="w-[400px] h-[300px] px-3">
+                    <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=800" class="w-full h-full object-cover rounded-[2rem] shadow-lg">
+                </div>
+                <div class="w-[400px] h-[300px] px-3">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=800" class="w-full h-full object-cover rounded-[2rem] shadow-lg">
+                </div>
+                <div class="w-[400px] h-[300px] px-3">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=800" class="w-full h-full object-cover rounded-[2rem] shadow-lg">
+                </div>
+                <!-- Duplicate for infinite scroll -->
+                <div class="w-[400px] h-[300px] px-3">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800" class="w-full h-full object-cover rounded-[2rem] shadow-lg">
+                </div>
+                <div class="w-[400px] h-[300px] px-3">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800" class="w-full h-full object-cover rounded-[2rem] shadow-lg">
+                </div>
+                <div class="w-[400px] h-[300px] px-3">
+                    <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=800" class="w-full h-full object-cover rounded-[2rem] shadow-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="py-20 px-6 md:px-12 border-t border-zinc-100 bg-white">
+        <div class="container mx-auto">
+            <div class="grid lg:grid-cols-4 gap-16 mb-20">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-3 logo-container mb-8">
+                        <img src="453774628_480173864762112_7829413502347324862_n (1).jpg" alt="Winstar Media Logo">
+                        <div class="text-2xl font-black tracking-tighter">
+                            <span class="text-zinc-900">WINSTAR</span><span class="text-red-600">MEDIA</span>
+                        </div>
+                    </div>
+                    <p class="text-zinc-500 max-w-sm mb-8 text-lg font-medium leading-relaxed">
+                        Agency tiên phong trong các giải pháp marketing số và sản xuất nội dung sáng tạo tại Việt Nam.
+                    </p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="w-12 h-12 flex items-center justify-center rounded-2xl bg-zinc-50 border border-zinc-100 text-zinc-900 hover:bg-red-600 hover:text-white transition-all"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-12 h-12 flex items-center justify-center rounded-2xl bg-zinc-50 border border-zinc-100 text-zinc-900 hover:bg-red-600 hover:text-white transition-all"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="w-12 h-12 flex items-center justify-center rounded-2xl bg-zinc-50 border border-zinc-100 text-zinc-900 hover:bg-red-600 hover:text-white transition-all"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-zinc-900 mb-8 uppercase tracking-widest text-[11px]">Thông tin liên hệ</h4>
+                    <p class="text-zinc-500 mb-4">Tòa HD Building</p>
+                    <p class="text-red-600 font-bold">hotline@winstarmedia.vn</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-zinc-900 mb-8 uppercase tracking-widest text-[11px]">Liên kết nhanh</h4>
+                    <ul class="space-y-4 text-zinc-400 font-bold text-xs uppercase tracking-widest">
+                        <li><a href="#about" class="hover:text-red-600">Về chúng tôi</a></li>
+                        <li><a href="#services" class="hover:text-red-600">Dịch vụ</a></li>
+                        <li><a href="#partners" class="hover:text-red-600">Đối tác</a></li>
+                        <li><a href="tuyendung.html" class="hover:text-red-600">Tuyển dụng</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-10 border-t border-zinc-50 flex flex-col md:flex-row justify-between items-center gap-6 text-zinc-400 font-bold text-[11px] uppercase tracking-widest">
+                <p>&copy; 2024 Winstar Media. Đã đăng ký bản quyền.</p>
+                <div class="flex gap-10">
+                    <a href="#" class="hover:text-zinc-900">Privacy Policy</a>
+                    <a href="#" class="hover:text-zinc-900">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const parallaxImg = document.getElementById('parallax-img');
+            const scrollValue = window.scrollY;
+            if (window.innerWidth > 1024) {
+                parallaxImg.style.transform = `translateY(${scrollValue * 0.35}px)`;
+            }
+
+            // Navbar shadow
+            const nav = document.getElementById('navbar');
+            if (scrollValue > 50) {
+                nav.style.boxShadow = '0 15px 30px -10px rgba(0,0,0,0.08)';
+                nav.style.padding = '1rem 3rem';
+            } else {
+                nav.style.boxShadow = 'none';
+                nav.style.padding = '1.5rem 3rem';
+            }
+
+            // Reveal Update
+            reveal();
+        });
+
+        // Reveal Animation
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    el.classList.add("active");
+                }
+            });
+        }
+        window.addEventListener("load", reveal);
+
+        // Counter Logic
+        const counters = document.querySelectorAll('.counter');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = entry.target;
+                    const countTo = +target.getAttribute('data-target');
+                    let count = 0;
+                    const increment = countTo / 100;
+                    const updateCount = () => {
+                        if (count < countTo) {
+                            count += increment;
+                            target.innerText = Math.ceil(count);
+                            setTimeout(updateCount, 20);
+                        } else {
+                            target.innerText = countTo + '+';
+                        }
+                    };
+                    updateCount();
+                    observer.unobserve(target);
+                }
+            });
+        }, { threshold: 0.5 });
+        counters.forEach(c => observer.observe(c));
+
+        // Initial setup
+        reveal();
+    </script>
+</body>
+</html>
